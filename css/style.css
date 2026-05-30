@@ -1,0 +1,400 @@
+/*  RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:'Segoe UI',sans-serif;
+
+    background:
+    radial-gradient(
+        circle at top,
+        #243b6b,
+        #0b1023 40%,
+        #050816 100%
+    );
+
+    color:white;
+
+    padding-top:0;
+}
+
+/*  ESTRELLAS*/
+
+#stars{
+
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    overflow:hidden;
+}
+
+.star{
+
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    animation:twinkle infinite alternate;
+}
+
+@keyframes twinkle{
+
+    from{ opacity:.2; }
+    to{ opacity:1; }
+}
+
+/*  LUNA INICIAL*/
+
+.moon-container{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:100;
+
+    pointer-events:none;
+}
+
+.moon{
+
+    width:min(65vw,260px);
+    cursor:pointer;
+    pointer-events:auto;
+
+    transition:all 1.5s ease;
+
+    animation:moonFloat 6s ease-in-out infinite;
+
+    /* LUZ MÁS SUAVE */
+    filter:drop-shadow(0 0 25px rgba(255,255,255,.35));
+
+    opacity:.95;
+}
+
+/* animación limpia de las limpias */
+@keyframes moonFloat{
+
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* hover suave */
+.moon:hover{
+    transform:scale(1.03);
+}
+
+/* LUNA EN ESQUINA DONDE VENDEN TACOS */
+.moon-opened{
+
+    position:fixed !important;
+    top:20px;
+    right:20px;
+
+    width:110px !important;
+
+    z-index:20;
+
+    animation:none !important;
+
+    filter:drop-shadow(0 0 25px rgba(255,255,255,.8));
+
+    transform:none !important;
+}
+
+/* TEXTO TOCAME BESAME ABRAZAME */
+.touch-text{
+
+    margin-top:15px;
+    font-size:1rem;
+    opacity:.8;
+
+    animation:pulse 2s infinite;
+
+    transition:opacity .6s ease, transform .6s ease;
+}
+
+/* ocultar limpio (IMPORTANTE PARA EVITAR PARPADEO) */
+.touch-text.hide{
+
+    opacity:0;
+    transform:translateY(10px);
+
+    animation:none;
+
+    pointer-events:none;
+}
+
+/* pulso */
+@keyframes pulse{
+    50%{ opacity:1; }
+}
+/* LUNA EN ESQUINA (CUANDO SE ABRE) */
+.moon-opened{
+
+    position:fixed !important;
+    top:20px;
+    right:20px;
+
+    width:110px !important;
+
+    z-index:20;
+
+    animation:none !important;
+
+    filter:drop-shadow(0 0 25px rgba(255,255,255,.8));
+
+    transform:none !important;
+}
+
+.moon:hover{
+    transform:scale(1.03);
+}
+
+.touch-text{
+
+    margin-top:15px;
+    font-size:1rem;
+    opacity:.8;
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{ opacity:1; }
+}
+
+/*CARTA */
+
+.letter-section{
+
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding:80px 15px 40px;
+
+    min-height:100vh;
+
+    z-index:10;
+}
+
+.letter{
+
+    width:95%;
+    max-width:900px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:0 0 40px rgba(255,255,255,.08);
+}
+
+.closed{
+    display:none;
+}
+
+.open{
+    display:block;
+    animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.letter-content{
+    padding:35px;
+}
+
+.letter h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#ffd6e8;
+}
+
+.letter p{
+    line-height:1.9;
+    font-size:1.05rem;
+    white-space:pre-wrap;
+}
+
+/* FLORES */
+
+#flowers{
+
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:30;
+}
+
+/*  PERMITIR CLICK SOLO A LOS PAPUEMOJIS */
+.flower{
+    pointer-events:auto;
+    cursor:pointer;
+    user-select:none;
+    transition:transform .2s ease, opacity .2s ease;
+}
+
+.flower{
+
+    position:absolute;
+    font-size:25px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+
+    from{
+        transform:translateY(-100px) rotate(0deg);
+    }
+
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/*  PARTÍCULAS GOD*/
+
+.spark{
+
+    position:absolute;
+    pointer-events:none;
+    animation:sparkFade 1.5s forwards;
+}
+
+@keyframes sparkFade{
+
+    to{
+        opacity:0;
+        transform:translateY(-30px) scale(0);
+    }
+}
+
+/* RECUERDOS CON MI PINCHECHA*/
+
+.memories{
+
+    padding:120px 20px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    gap:100px;
+}
+
+.memory-photo{
+
+    width:min(92%,700px);
+    border-radius:25px;
+
+    opacity:0;
+    transform:scale(.85);
+
+    transition:1.8s;
+
+    box-shadow:0 0 50px rgba(255,255,255,.15);
+}
+
+.memory-photo.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+/* VIDEO FINAL DE MI HERMOSA */
+
+.video-final{
+
+    min-height:auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:60px 20px 30px;
+}
+
+.video-final video{
+
+    width:min(95%,800px);
+
+    border-radius:25px;
+
+    box-shadow:0 0 60px rgba(255,255,255,.2);
+}
+
+/* FINAL */
+
+.ending{
+
+    text-align:center;
+    padding:120px 20px;
+}
+
+.heart{
+
+    font-size:4rem;
+    animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+/* RESPONSIVE*/
+
+@media(max-width:768px){
+
+    .moon{
+        width:min(80vw,250px);
+    }
+
+    .letter-content{
+        padding:25px;
+    }
+
+    .letter p{
+        font-size:1rem;
+    }
+}

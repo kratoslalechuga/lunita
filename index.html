@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para mi Lunita 🌙</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- fondo de estrellas -->
+    <div id="stars"></div>
+
+    <!-- efectos -->
+    <div id="particles"></div>
+
+    <!-- luna interactiva -->
+    <div class="moon-container">
+
+        <img
+            src="assets/moon/luna.png"
+            alt="Luna"
+            class="moon"
+            id="moon"
+        >
+
+        <p class="touch-text">
+            Tócame 🌙
+        </p>
+
+    </div>
+
+    <!-- música -->
+    <audio id="bgMusic" loop>
+        <source src="assets/music/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- portada -->
+    <section class="hero hero-static">
+
+        <h1 id="main-title">
+            Para mi Lunita 🌙
+        </h1>
+
+        <p id="subtitle">
+            no tengo tanto dinero pero puedo...<br>
+            (cada emoji que cae explota si lo tocas)
+        </p>
+
+    </section>
+
+    <!-- mensaje -->
+    <section class="letter-section">
+
+        <div class="letter closed" id="letter">
+
+            <div class="letter-content">
+
+                <h2>Para Hailey 🌙💗</h2>
+
+                <p id="typing-text"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- recuerdos con mi lunita -->
+    <section class="memories">
+
+        <img src="assets/photos/lunita3.jpeg" class="memory-photo">
+
+        <img src="assets/photos/lunita2.jpeg" class="memory-photo">
+
+        <img src="assets/photos/lunita3.jpeg" class="memory-photo">
+
+    </section>
+
+    <!-- video -->
+    <section class="video-final">
+
+        <video autoplay muted loop playsinline>
+
+            <source src="assets/photos/lunita.mp4" type="video/mp4">
+
+        </video>
+
+    </section>
+
+    <!-- animación de emojis como te amo hailey -->
+    <div id="flowers"></div>
+
+    <!-- cierre -->
+    <section class="ending">
+
+        <div class="heart">💗</div>
+
+        <h2>Siempre serás mi Lunita</h2>
+
+        <p>
+            Entre todas las estrellas,<br>
+            siempre encontraré la forma<br>
+            de mirar hacia ti.
+        </p>
+
+    </section>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
